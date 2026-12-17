@@ -11,12 +11,22 @@ lookup_weather_schema = {
             "properties": {
                 "location": {
                     "type": "string",
-                    "description": "The name of the location to look up the weather for. Eg 'London', 'Paris', 'New York'."
+                    "description": "The name of the location to look up the weather for. Eg 'London', 'Paris', 'New York'.",
                 }
             },
             "required": ["location"],
-        }
-    }
+        },
+    },
 }
 
 TOOL_MENU = [lookup_weather_schema]
+
+
+def tool_catalog() -> list[dict[str, str]]:
+    return [
+        {
+            "name": schema["function"]["name"],
+            "description": schema["function"]["description"],
+        }
+        for schema in TOOL_MENU
+    ]

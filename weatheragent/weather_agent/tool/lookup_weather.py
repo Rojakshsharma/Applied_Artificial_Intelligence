@@ -1,5 +1,5 @@
 import requests
-from weatheragent.confg import GEOCODE_URL, WEATHER_REQUEST_TIMEOUT , FORECAST_URL
+from weatheragent.weather_agent.confg import GEOCODE_URL, WEATHER_REQUEST_TIMEOUT , FORECAST_URL
 
 WEATHER_CODES: dict[int, str] = {
     0: "clear sky",
